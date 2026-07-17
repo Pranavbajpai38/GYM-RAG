@@ -1,0 +1,14 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# generated artifacts
+*.png
+
+# vector store (rebuilt from gym_knowledge.md on startup)
+chroma_db/

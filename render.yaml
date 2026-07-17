@@ -1,0 +1,21 @@
+# Render Blueprint — lets Render provision this service automatically.
+# Secrets are NOT stored here; set them in the Render dashboard.
+services:
+  - type: web
+    name: gym-whatsapp-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 30
+    healthCheckPath: /
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false          # set in dashboard — never commit
+      - key: GROQ_MODEL
+        value: llama-3.1-8b-instant
+      - key: GYM_NAME
+        value: Iron Forge Gym
+      - key: GYM_PHONE
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false          # optional; enables webhook signature validation
